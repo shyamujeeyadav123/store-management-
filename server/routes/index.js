@@ -1,0 +1,20 @@
+import { Router } from "express";
+import authRoutes from "./auth.routes.js";
+import adminRoutes from "./admin.routes.js";
+import storeRoutes from "./store.routes.js";
+import ratingRoutes from "./rating.routes.js";
+import ownerRoutes from "./owner.routes.js";
+
+const router = Router();
+
+router.get("/health", (req, res) =>
+  res.json({ success: true, message: "API is healthy", timestamp: new Date().toISOString() })
+);
+
+router.use("/auth", authRoutes);
+router.use("/admin", adminRoutes);
+router.use("/stores", storeRoutes);
+router.use("/ratings", ratingRoutes);
+router.use("/owner", ownerRoutes);
+
+export default router;
