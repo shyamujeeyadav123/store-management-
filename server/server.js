@@ -1,6 +1,7 @@
 import app from "./app.js";
 import env from "./config/env.js";
 import sequelize, { connectWithRetry } from "./config/database.js";
+import { runStartupMigrations } from "./config/migrations.js";
 import "./models/index.js";
 import { runSeed } from "./seeders/seed.js";
 
@@ -24,9 +25,10 @@ const shutdown = async (signal) => {
 const start = async () => {
   try {
     await connectWithRetry();
+    await runStartupMigrations();
 
-    // Sync models. `alter` keeps schema in step during development.
-    await sequelize.sync({ alter: env.nodeEnv === "development" });
+    // Create missing tables only. Schema changes should go through migrations.
+    await sequelize.sync();
     console.log("Models synchronised.");
 
     if (env.seedOnStart) {

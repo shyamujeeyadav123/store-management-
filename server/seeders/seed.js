@@ -1,4 +1,5 @@
 import sequelize, { connectWithRetry } from "../config/database.js";
+import { runStartupMigrations } from "../config/migrations.js";
 import { User, Store, Rating } from "../models/index.js";
 import { ROLES } from "../utils/constants.js";
 
@@ -130,6 +131,7 @@ const isDirectRun = process.argv[1] && process.argv[1].endsWith("seed.js");
 if (isDirectRun) {
   (async () => {
     await connectWithRetry();
+    await runStartupMigrations();
     await sequelize.sync();
     await runSeed({ exitProcess: true });
   })();
